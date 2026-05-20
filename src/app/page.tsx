@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { ArrowRight, Shield, Truck, RefreshCw, Star } from "lucide-react";
 
 const CATEGORIES = [
@@ -18,6 +21,9 @@ const FEATURES = [
 ];
 
 export default function HomePage() {
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
+
   return (
     <div>
       {/* Hero */}
@@ -47,12 +53,14 @@ export default function HomePage() {
             >
               Shop Now <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link
-              href="/auth/register"
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/20 transition-all border border-white/20"
-            >
-              Create Account
-            </Link>
+            {!isAuthenticated && (
+              <Link
+                href="/auth/register"
+                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/20 transition-all border border-white/20"
+              >
+                Create Account
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -79,7 +87,7 @@ export default function HomePage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-3xl font-bold text-gray-900">Shop by Category</h2>
-            <p className="text-gray-500 mt-1">Find exactly what you're looking for</p>
+            <p className="text-gray-500 mt-1">Find exactly what you are looking for</p>
           </div>
           <Link href="/products" className="text-violet-600 font-medium hover:text-violet-700 flex items-center gap-1">
             View all <ArrowRight className="w-4 h-4" />

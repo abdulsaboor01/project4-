@@ -1,11 +1,30 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { useCartStore } from "@/store/cartStore";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react";
 
 export default function CartPage() {
   const { items, removeItem, updateQuantity, total, count } = useCartStore();
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "authenticated" && session?.user?.role === "admin") {
+      router.replace("/admin");
+    }
+  }, [status, session, router]);
+
+  if (status === "loading") {
+    return null;
+  }
+
+  if (status === "authenticated" && session?.user?.role === "admin") {
+    return null;
+  }
 
   if (items.length === 0) {
     return (

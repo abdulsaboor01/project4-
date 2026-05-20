@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import StatusBadge from "@/components/StatusBadge";
 import { DollarSign, Package, ShoppingBag, Users, AlertTriangle } from "lucide-react";
@@ -82,8 +83,20 @@ export default function AdminDashboard() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-500 mt-1">Welcome back, here&apos;s what&apos;s happening</p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p className="text-gray-500 mt-1">Welcome back, here&apos;s what&apos;s happening</p>
+          </div>
+          <div>
+            <Link
+              href="/admin/products"
+              className="inline-flex items-center gap-2 bg-violet-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-violet-700 transition-colors"
+            >
+              Manage Products
+            </Link>
+          </div>
+        </div>
         {error && (
           <div className="mt-4 rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-red-700">
             {error}

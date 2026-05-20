@@ -12,11 +12,15 @@ import {
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const pathname = usePathname();
-  const showCart = pathname !== "/";
-
   const role = (session?.user as { role?: string })?.role;
+  const isAdminPath = pathname?.startsWith("/admin") ?? false;
+  const isCartPage = pathname === "/cart";
+  const isAdminUser = role === "admin";
+  const showCart = pathname != null && pathname !== "/" && !isAdminPath && !isCartPage && !isAdminUser;
+  const isAuthenticated = status === "authenticated";
+  const isSessionLoaded = status !== "loading";
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -50,15 +54,6 @@ export default function Navbar() {
               Products
             </Link>
 
-            {/* {showCart && (
-              <Link
-                href="/cart"
-                className="text-gray-600 hover:text-violet-600 font-medium transition-colors"
-              >
-                Cart
-              </Link>
-            )} */}
-
             {role === "admin" && (
               <Link
                 href="/admin"
@@ -72,7 +67,7 @@ export default function Navbar() {
           {/* RIGHT SIDE */}
           <div className="flex items-center gap-3">
             {/* AUTH */}
-            {session ? (
+            {isAuthenticated ? (
               <div className="hidden md:flex items-center gap-2">
                 <Link
                   href="/orders"
@@ -98,16 +93,8 @@ export default function Navbar() {
                   Logout
                 </button>
               </div>
-            ) : (
+            ) : isSessionLoaded ? (
               <div className="hidden md:flex items-center gap-2">
-                {/* {showCart && (
-                  <Link
-                    href="/cart"
-                    className="text-sm text-gray-600 hover:text-violet-600 transition-colors font-medium"
-                  >
-                    Cart
-                  </Link>
-                )} */}
                 <Link
                   href="/auth/login"
                   className="text-sm text-gray-600 hover:text-violet-600 font-medium transition-colors"
@@ -122,7 +109,7 @@ export default function Navbar() {
                   Sign Up
                 </Link>
               </div>
-            )}
+            ) : null}
 
             {/* MOBILE BUTTON */}
             <button
@@ -148,7 +135,7 @@ export default function Navbar() {
               Products
             </Link>
 
-            {session ? (
+            {isAuthenticated ? (
               <>
                 <Link
                   href="/orders"
@@ -182,16 +169,8 @@ export default function Navbar() {
                   Logout
                 </button>
               </>
-            ) : (
+            ) : isSessionLoaded ? (
               <>
-                {/* {showCart && (
-                  <Link
-                    href="/cart"
-                    className="block text-gray-600 hover:text-violet-600 font-medium py-2"
-                  >
-                    Cart
-                  </Link>
-                )} */}
                 <Link
                   href="/auth/login"
                   className="block text-gray-600 font-medium py-2"
@@ -206,7 +185,7 @@ export default function Navbar() {
                   Sign Up
                 </Link>
               </>
-            )}
+            ) : null}
           </div>
         )}
       </div>
